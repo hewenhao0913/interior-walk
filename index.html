@@ -1,0 +1,177 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>室內漫遊｜線上看屋</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#193e37;--mut:#64736e;--border:#dfe4de;--paper:#f7f7f3;--sh:0 5px 22px #35392d10,0 1px 3px #35392d0b}
+body{margin:0;color:var(--ink);font:15px/1.55 'PingFang TC','Noto Sans TC',sans-serif;background:var(--paper)}
+button,a,select,input{font:inherit;color:inherit;cursor:pointer;outline-offset:3px;text-decoration:none}button,a{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:.2s}button{padding:0}button:hover,a:hover{color:#ad693d}svg{width:20px;height:20px;flex-shrink:0;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none}
+[hidden]{display:none!important}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 3.7%;background:white;border-bottom:1px solid var(--border);position:relative;z-index:3}
+.logo{gap:12px;font-size:21px;font-weight:600;letter-spacing:.18em;line-height:1.15}.logo svg{width:40px;height:44px;stroke-width:1.15}.logo small{display:block;letter-spacing:.27em;font:10px Georgia;margin-top:5px;letter-spacing:.21em}
+nav{height:100%;display:flex;gap:clamp(18px,3.2vw,62px)}nav button{position:relative;font-weight:500;color:var(--mut)}nav button.on{color:var(--ink);font-weight:650}nav button.on:after{position:absolute;content:'';bottom:0;height:3px;background:#236555;width:100%}.primary{padding:12px 21px;border-radius:9px;background:#1b5246;color:white;font-weight:500}.primary:hover{background:#276c5a;color:white}
+#home{display:grid;grid-template-columns:clamp(270px,24vw,400px) 1fr;grid-template-rows:minmax(495px,1fr) clamp(162px,22vh,222px);min-height:calc(100svh - 76px);background:radial-gradient(ellipse at 64% 34%,#fff 0%,#f5f5ef 69%,#f1f2ed)}
+.intro{padding:32px 0 28px 3.7vw;align-self:center;z-index:1;pointer-events:none}.intro>*{pointer-events:auto}
+small,.eyebrow{font-size:12px;color:var(--mut)}.eyebrow{font-weight:600;color:#9c7048;display:flex;gap:12px;align-items:center;letter-spacing:.19em}.eyebrow:before{content:'';height:1px;width:30px;background:#b28d67}
+h1{font-family:'Songti TC','Noto Serif TC',serif;font-weight:650;font-size:clamp(41px,3.7vw,67px);letter-spacing:.05em;margin:11px 0;line-height:1.35}
+.address{display:flex;align-items:center;gap:6px;color:#53655f;font-size:clamp(13px,1.05vw,17px)}.address svg{width:17px}
+.stats{display:flex;margin:26px 0;gap:0;padding:18px 0;border-block:1px solid #d4dad2;max-width:290px}.stats div{display:flex;gap:6px;align-items:baseline;justify-content:center;flex:1;color:#53655f;line-height:1}.stats div+div{border-left:1px solid #cfd6cf}.stats b{font:32px Georgia;color:var(--ink)}.copy{margin:15px 0 25px;color:#52665e;font-size:14px;line-height:1.9;letter-spacing:.04em}
+.mini{position:relative;background:white;box-shadow:var(--sh);border-radius:14px;overflow:hidden;display:block;width:100%;max-width:290px;text-align:left}.mini canvas{display:block;width:100%;height:116px}.mini div{padding:13px 17px;display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px}.mini div svg:last-child{margin-left:auto}.mini span{position:absolute;right:0;top:100px;background:#ffffffbd;font-size:10px;padding:0 4px;color:#666}
+#stage,#plan,#geo{position:relative;overflow:hidden;isolation:isolate}#viewport{position:absolute;inset:0 58px 49px 0;cursor:grab;touch-action:none}#viewport:active,#map:active{cursor:grabbing}
+#viewport canvas,#hero,#spots{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;filter:drop-shadow(3px 17px 15px #52392329);pointer-events:none}#spots{filter:none}.spot{pointer-events:auto;background:white;color:var(--ink);font-size:12px;line-height:1;padding:7px 10px;box-shadow:0 2px 9px #241c173b;border-radius:20px;position:absolute;transform:translate(-50%,-50%);gap:5px}.spot:before{content:'';height:6px;width:6px;background:#c98c52;border-radius:100%}.spot:hover{background:var(--ink);color:white}
+.toolbar{position:absolute;display:flex;flex-direction:column;gap:8px;right:2.3vw;top:48%;transform:translateY(-50%);z-index:2}.toolbar button,.round{width:43px;height:43px;border-radius:50%;box-shadow:var(--sh);background:#fff}.toolbar .on,.seg .on{background:var(--ink);color:white}
+.bottom{position:absolute;bottom:17px;left:47%;transform:translateX(-50%);display:flex;align-items:center;gap:20px}.seg{display:flex;align-items:center;gap:2px;background:white;border-radius:50px;padding:4px;box-shadow:var(--sh)}.seg button{border-radius:40px;padding:8px 16px;font-size:13px}.seg svg{width:16px;height:16px}.hint{font-size:12px;white-space:nowrap;color:var(--mut);display:flex;align-items:center;gap:7px}.hint svg{width:16px}
+.strip{grid-column:1/-1;display:flex;align-items:center;gap:2.5vw;background:white;border-top:1px solid var(--border);padding:22px 3.7%}.strip h2{font-size:20px;margin:0 0 5px;letter-spacing:.1em}.strip>div:first-child{flex:none}.strip small{display:block}.gallery{display:flex;gap:14px;width:100%;height:100%;overflow:auto;scrollbar-width:none}.card{flex:1 0 110px;border-radius:12px;overflow:hidden;position:relative;color:white;background:#b3a691}.card img{width:100%;height:100%;object-fit:cover;position:absolute;transition:.4s}.card:hover img{transform:scale(1.06)}.card span{position:absolute;bottom:0;width:100%;padding:32px 13px 10px;text-align:left;background:linear-gradient(transparent,#2117109c);color:white;font-size:14px;letter-spacing:.06em}.card svg{float:right;width:16px}
+#geo,#plan{height:calc(100svh - 76px);min-height:550px}#plan{background:#fff;display:grid;place-items:center}#drawing{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}#drawing img{position:absolute;width:100%;height:100%;object-fit:contain;padding:38px 64px 64px 40px;pointer-events:none}
+#map{width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}#route{position:absolute;left:26px;top:25px;background:white;border-radius:20px;box-shadow:0 5px 30px #1d36282b;width:340px;max-height:calc(100% - 56px);overflow:auto;padding:23px;scrollbar-width:thin}h2,h3,p{margin:0}#route h2{letter-spacing:.04em;font-size:22px;margin-bottom:12px}
+#route .primary{width:100%;margin:13px 0 9px;font-size:14px}#route small{line-height:1.6;display:block}
+#choices{display:grid;gap:3px}#choices button{justify-content:start;text-align:left;padding:11px 10px;font-size:14px;border-radius:9px}#choices button.on{background:#e5f1eb;color:#144e40;font-weight:650}#choices i{margin-left:auto;font-style:normal;font-size:12px;color:#5d746c}
+#result{border-block:1px solid var(--border);margin:11px 0;padding:13px 0}#result h3{font-size:17px;margin-bottom:5px}#result strong{font-size:23px;color:#165fc6}.attr{position:absolute;bottom:0;right:0;background:#ffffffea;font-size:11px;color:#42534c;padding:3px 8px}.attr a{text-decoration:underline}.maphelp{position:absolute;bottom:28px;left:60%;transform:translateX(-50%);background:white;padding:9px 17px;box-shadow:var(--sh);border-radius:28px;font-size:13px;pointer-events:none}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;background:#101e1c;color:white;padding:0;border:0}dialog[open]{display:flex;flex-direction:column}dialog>div{display:flex;align-items:center;justify-content:space-between;padding:18px 4%;gap:12px}#full{width:100%;height:0;flex:1;object-fit:contain}dialog .round{background:#ffffff1c;box-shadow:none}#caption{text-align:center;font-size:14px}dialog small{color:#c5cdc7}#galleryTitle{font-size:18px}#counter{margin-left:12px;color:#bdcbc3}.notice{color:#7d6756}
+@media(max-width:1050px){.hint{display:none}.strip{display:block;padding:13px 3.7%}.strip h2{font-size:16px;display:inline-block;margin-right:10px}.strip small{display:inline}.gallery{height:calc(100% - 35px)}.logo small{display:none}.toolbar{right:12px}nav button{font-size:14px}.primary{padding:10px 14px}nav svg{display:none}.copy{font-size:13px}.intro{padding-left:24px}}
+@media(max-width:760px){
+header{height:105px;flex-wrap:wrap;padding:0 17px}.logo{font-size:18px;gap:7px;height:58px}.logo svg{width:31px}.logo small{display:block;font-size:8px}.primary{font-size:13px;padding:8px 12px}nav{order:3;height:46px;justify-content:space-between;gap:0;width:100%}
+#home{display:flex;flex-direction:column;min-height:calc(100svh - 105px)}.intro{align-self:stretch;position:relative;padding:22px 18px 0}.eyebrow,.copy,.mini canvas,.mini span,.mini div svg:first-child{display:none}h1{font-size:32px;margin:0 0 5px}.address{font-size:12px}.stats{position:absolute;margin:0;top:29px;right:16px;width:40%;font-size:13px;padding:0;border:none}.stats b{font-size:22px}.stats div{gap:3px}.mini{position:absolute;top:67px;right:18px;width:auto;background:transparent;box-shadow:none}.mini div{padding:0;font-size:12px;gap:4px}.mini div svg{width:15px;height:15px}
+#stage{flex:1;min-height:365px}#viewport{inset:10px 0 78px}.toolbar{top:unset;bottom:11px;right:16px;flex-direction:row;gap:5px;transform:none}.toolbar button{height:36px;width:36px}.toolbar svg{width:17px}.bottom{left:15px;bottom:11px;transform:none}.seg button{font-size:12px;padding:6px 10px}.seg svg{display:none}.spot{font-size:10px;padding:6px}.strip{height:185px;overflow:hidden;padding:15px 0 15px 16px}.gallery{gap:10px;padding-right:15px}.card{flex:0 0 145px}.strip small{font-size:11px}
+#geo,#plan{height:calc(100svh - 105px);min-height:480px}#route{width:100%;max-height:40%;bottom:0;left:0;top:auto;padding:12px 16px;border-radius:17px 17px 0 0}#route h2,#route>.address,.maphelp{display:none}#choices{display:flex;overflow:auto;gap:6px}#choices button{padding:8px;font-size:13px;background:#f3f4ef}#choices i{display:none}#result{margin:9px 0;padding:6px 0}#result h3{display:inline;margin-right:10px;font-size:14px}#result strong{font-size:18px}#route .primary{margin:2px 0 5px;padding:7px}#geo .toolbar{bottom:auto;top:10px}.attr{bottom:40%;font-size:10px}#drawing img{padding:10px 5px 70px}#plan .bottom{max-width:54%;white-space:normal;font-size:11px}.round{flex:none}#caption{font-size:12px}
+}
+
+.mini i{margin-left:auto;display:flex}
+#pano{position:absolute;left:50%;top:15px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:16px;padding:8px 14px;background:#fff;border-radius:36px;box-shadow:var(--sh);font-size:14px}
+#pano b{min-width:54px;text-align:center}#pano button{padding:4px}
+#stage.inside #viewport{inset:0}#stage.inside #viewport canvas{filter:none}
+#stage.inside .bottom{display:none}
+#stage.inside #labels{display:none}#stage.inside .toolbar{right:12px}
+#stage.inside:after{content:'拖曳環視 · 滾輪或雙指縮放';position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;background:#ffffffde;padding:6px 14px;border-radius:20px;pointer-events:none;white-space:nowrap}
+.strip #walk{font-size:13px;display:flex;gap:6px;margin-top:14px;padding:6px 11px;background:#e6efe9;border-radius:20px}.strip #walk svg{width:16px}
+@media(max-width:1050px){.strip #walk{display:inline-flex;margin:0 0 0 14px;padding:3px 9px}.strip h2{vertical-align:middle}.strip #walk{vertical-align:middle}}
+@media(max-width:760px){.strip #walk{float:right;margin:0 13px 0 0;font-size:12px}.strip small{font-size:10px}.strip h2{margin-right:3px}.strip #walk svg{display:none}.strip #walk{padding:3px 8px}#stage.inside .toolbar{top:50%;bottom:auto;flex-direction:column;transform:translateY(-50%)}#pano{gap:7px}}
+body.touring{overflow:hidden}
+#stage.inside{position:fixed;inset:0;width:100%;height:100dvh;z-index:12;min-height:0;background:#ddd5c6}
+#stage.inside::after{display:none}#stage.inside .toolbar{right:20px;top:42%;bottom:auto;transform:translateY(-50%);flex-direction:column}
+#stage.inside .toolbar button{color:#163d34;background:#ffffffed;width:40px;height:40px}
+#stage.inside #viewport{cursor:grab}#stage.inside #viewport:active{cursor:grabbing}
+#stage.inside #pano{position:absolute;inset:0;display:block;background:none;border:0;border-radius:0;pointer-events:none;transform:none;box-shadow:none;padding:0;font-size:14px;color:white}
+#pano button,#pano canvas,#pano select,#pano #stick{pointer-events:auto}
+#topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#17272088,transparent);padding:22px 28px 60px}
+#topbar button,#guide #stop,#fold{background:#182722b8;color:white;backdrop-filter:blur(12px);border:1px solid #ffffff3d;border-radius:25px;padding:10px 16px}
+#place{text-align:center;text-shadow:0 1px 6px #0f1d17a1}#place small{letter-spacing:.33em;color:#fff;font-size:12px}
+#place b{font-size:22px;letter-spacing:.16em;display:block;color:white}
+#guide,#routes{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap}
+#guide{bottom:31px;flex-direction:column}
+#guide #arrive,#routes #toRoom{color:#fff;background:#155b4d;padding:10px 18px;border-radius:40px;box-shadow:var(--sh)}
+#guide #arrive{background:white;color:var(--ink);padding:13px 25px;font-size:16px;font-weight:600;box-shadow:0 4px 26px #27271c42}
+#guide #help{color:white;background:#182722ad;padding:9px 17px;font-size:13px;border-radius:25px;letter-spacing:.04em}
+#routes{top:100px;padding:5px;border-radius:40px;gap:4px;background:#fffffff7;box-shadow:var(--sh);pointer-events:auto}
+#rooms{border:none;background:transparent;margin:0 10px 0 15px;color:var(--ink);font-weight:600;min-width:103px}
+#inset{position:absolute;right:26px;bottom:27px;display:flex;align-items:end;gap:8px;flex-direction:column}
+#inset canvas{background:#fffdf8ed;border-radius:14px;box-shadow:0 3px 20px #12191436;width:clamp(200px,21vw,315px);cursor:crosshair}
+#fold{font-size:12px;padding:7px 13px}
+#stick{position:absolute;bottom:42px;left:48px;touch-action:none;width:124px;height:124px;border:1.6px solid #fff9;background:#0d201b40;backdrop-filter:blur(4px);border-radius:100%;pointer-events:auto;cursor:move;display:grid;place-items:center}
+#stick:before{content:'⌃';color:white;position:absolute;top:0;font-size:23px;opacity:.92}
+#stick span{background:white;border-radius:50%;width:46px;height:46px;box-shadow:0 3px 6px #15221935}
+#pano button:hover{filter:brightness(1.14)}#pano button:active{scale:.97}
+@media(max-width:900px),(max-height:580px){
+ #topbar{padding:16px 12px 44px}#topbar button{font-size:12px;padding:8px 11px;gap:4px}#place b{font-size:17px}#place small{font-size:10px}
+ #topbar svg,#guide svg,#fold svg,#routes svg{width:16px;height:16px}
+ #routes{top:75px;font-size:13px}#routes #toRoom{padding:8px 14px}#rooms{min-width:78px}
+ #guide{bottom:199px}#guide #help{font-size:11px;padding:6px 10px}#guide #arrive{font-size:14px;padding:10px 18px}
+ #inset{right:12px;bottom:22px}#inset canvas{width:min(51vw,222px)}#stick{bottom:28px;left:19px;width:106px;height:106px}
+ #stick span{width:40px;height:40px}#stage.inside .toolbar{right:10px;top:39%}#stage.inside .toolbar button{width:34px;height:34px}
+}
+@media(max-height:580px){#guide{bottom:20px}#guide #help{display:none}#inset canvas{width:168px}#stage.inside .toolbar{flex-direction:row;top:92px}#routes{top:68px}#stick{width:84px;height:84px}#topbar{padding-top:9px}}
+#guide #film{font-size:14px;background:#14493ff0;color:white;padding:11px 20px;border-radius:25px;box-shadow:var(--sh)}#guide{gap:8px}#guide #help{font-size:12px}
+#guide #film:hover{background:#1a6459}
+@media(max-width:760px){#guide #film{font-size:12px;padding:8px 12px}#guide #help{font-size:10px}}
+@media(max-height:580px){#guide{flex-direction:row}}
+
+#cleanView{position:absolute;right:22px;top:87px;color:white;background:#14272292;backdrop-filter:blur(10px);border:1px solid #ffffff3d;border-radius:23px;padding:7px 14px;font-size:12px;z-index:9}
+#stage.clean #pano>:not(#cleanView),#stage.clean .toolbar{display:none}
+#stage.clean #cleanView{top:max(12px,env(safe-area-inset-top));opacity:.55}
+#topbar{padding-top:max(env(safe-area-inset-top),18px)}
+#inset{bottom:max(25px,env(safe-area-inset-bottom))}
+#stick{bottom:max(31px,env(safe-area-inset-bottom))}
+#guide,#routes,#stick,#inset,#pano button{touch-action:none}
+@media(max-width:760px) and (orientation:portrait){
+ #cleanView{top:auto;bottom:max(88px,calc(60px + env(safe-area-inset-bottom)));right:12px}
+ #stage.clean #cleanView{top:auto;bottom:30px}
+ #inset:has(canvas:not([hidden])) ~ #routes{display:none}
+ #pano:has(#floorMap:not([hidden])) #cleanView{display:none}
+ #routes{top:max(78px,calc(env(safe-area-inset-top) + 60px))}
+ #guide{bottom:max(166px,calc(env(safe-area-inset-bottom) + 151px))}
+ #guide #help{font-size:11px}
+ #inset canvas{max-width:52vw}
+ #guide #film{padding:11px 18px}
+}
+@media(max-height:580px){#cleanView{right:max(148px,calc(131px + env(safe-area-inset-right)));top:16px}#topbar{padding:12px max(12px,env(safe-area-inset-right)) 33px}#guide{bottom:12px}#stage.inside .toolbar{right:max(13px,env(safe-area-inset-right))}#inset{bottom:9px;right:max(10px,env(safe-area-inset-right))}#stick{left:max(19px,env(safe-area-inset-left))}}
+#welcome{position:fixed;inset:0;z-index:98;overflow:auto;background:#2c2924;color:#fff}
+.coverPhoto{position:fixed;inset:0;background:linear-gradient(0deg,#0a1514d4,transparent 71%),linear-gradient(100deg,#0a141475,transparent 76%),url(cover.webp) center 47%/cover}
+.wrap{position:relative;min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;padding:max(30px,env(safe-area-inset-top)) 6vw max(6vh,env(safe-area-inset-bottom))}
+.mast,.brandline,.eyeline,.actions{display:flex;align-items:center}
+.mast{justify-content:space-between}.brandline{gap:13px;font-weight:600;letter-spacing:.18em;text-shadow:0 1px 8px #1b140fb5}
+.brandline svg{width:32px;height:32px}
+#welcome button{color:white;border:1px solid #ffffff94;border-radius:32px;background:#233e343d;backdrop-filter:blur(16px);padding:11px 20px}
+#welcome button:hover{background:#ffffff33}
+.eyeline{font-size:11px;letter-spacing:.22em;gap:16px;font-family:Georgia,serif}
+.eyeline i{display:block;width:39px;height:1px;background:#fff}
+#welcome h1{font-family:Songti TC,Songti SC,serif;color:white;letter-spacing:.13em;font-size:clamp(44px,6vw,96px);font-weight:500;line-height:1.27;margin:15px 0}
+.spec{font-size:17px;letter-spacing:.17em}
+.actions{gap:12px;margin:36px 0 14px}
+#welcome .actions button{font-weight:550;padding:15px 30px;font-size:16px}
+#welcome #front{background:#fbf9ef;color:#193c32;gap:18px}
+#welcome button:disabled{opacity:.55;cursor:wait}
+#welcome p{font-size:12px;color:#fffc;margin:14px 0 0}
+#loadLabel{font-size:13px;letter-spacing:.07em}
+#meter{height:3px;max-width:340px;background:#ffffff36;margin-top:9px}
+#progress{height:100%;background:#fff6d5;width:4%;transition:width .3s}
+#welcome.ready #meter{visibility:hidden}
+#copyMsg{position:fixed;top:100px;right:6vw;padding:11px 20px;background:#193c32;border-radius:24px}
+@media(max-width:680px){
+ .wrap{padding:max(21px,env(safe-area-inset-top)) 6vw max(6vh,env(safe-area-inset-bottom))}
+ .coverPhoto{background-position:47% center}
+ #welcome .actions button{padding:14px 18px;font-size:15px}
+ #welcome .actions{gap:10px;margin:27px 0 18px}
+ #welcome p{font-size:11px;max-width:26em}
+ #welcome #share{padding:8px 13px;font-size:13px}
+}
+@media(max-height:530px){.wrap{padding:12px 7vw}.actions{margin:12px 0}.leading{margin-top:6px}#welcome h1{margin:4px 0;font-size:38px}#welcome p{margin:4px 0}}
+</style><link rel="icon" href="data:,"><meta name="robots"  content="noindex,nofollow,noarchive"><meta name="theme-color" content="#193c32">
+<meta property="og:title" content="室內漫遊｜線上看屋"><meta property="og:description" content="3 房 2 廳 3 衛．可自由走動的 3D 整理示意">
+<meta property="og:image" content="https://hewenhao0913.github.io/interior-walk/cover.webp"></head>
+<body><section id="welcome">
+ <div class="coverPhoto"></div>
+ <div class="wrap">
+  <div class="mast"><span class="brandline"><svg viewBox="0 0 32 32"><path d="M2 14 16 3l14 11M6 12v16h20V12M12 28V16h8v12"/></svg>三房住宅</span><button id="share"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></svg>分享</button></div>
+  <div class="leading">
+   <div class="eyeline"><i></i> INTERIOR　／　HOME TOUR</div>
+   <h1>室內漫遊</h1>
+   <div class="spec">3 房　·　2 廳　·　3 衛</div>
+   <div class="actions"><button id="front" disabled>從大門進入 <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><button id="living" disabled>先看客廳</button></div>
+   <span id="loadLabel" role="status">正在準備 3D 空間</span>
+   <div id="meter"><div id="progress"></div></div>
+   <button id="retry" hidden onclick="location.reload()">重新載入</button>
+   <p>依現場影片重建的 3D 整理示意，細節以現場為準。</p>
+  </div>
+ </div>
+ <div id="copyMsg" hidden>連結已複製</div>
+</section>
+<header><button class="logo" data-page="home"><svg viewBox="0 0 40 40"><path d="M2 17 20 3l18 14M6 14v22h28V14M12 36V19l8-6 8 6v17M17 36V23l3-2 3 2v13"/></svg><div>室內漫遊<small>HOME TOUR</small></div></button><nav><button class="on" data-page="home" data-icon="cube">3D 看屋</button><button id="real" data-icon="focus">室內漫遊</button></nav></header>
+<section id="home">
+<div class="intro"><div class="eyebrow">三房住宅</div><h1>室內漫遊</h1><div class="stats"><div><b>3</b>房</div><div><b>2</b>廳</div><div><b>3</b>衛</div></div><p class="copy">依現場影片重建的 3D 整理示意。<br>門外及套房細節為模擬配置。</p>
+</div><div id="stage"><div id="pano" hidden>
+ <button id="cleanView">隱藏操作</button><div id="topbar">
+  <button id="exitRoom" data-icon="back" title="退出漫遊">全室模型</button>
+  <div id="place"><small>室內漫遊</small><b id="where">大門外</b></div>
+  <button id="restart" data-icon="reset" title="回到門口">回到門口</button>
+ </div>
+ <div id="guide">
+  <button id="arrive" data-icon="nav">走進客廳</button><button id="film" data-icon="play">自動導覽 · 1 分 42 秒</button>
+  <button id="stop" data-icon="x" hidden>停止</button>
+  <span id="help">點地面行走　·　拖曳環視　·　W A S D 移動</span>
+ </div>
+ <div id="stick"><span></span></div>
+ <div id="inset"><button id="fold" data-icon="plan">室內地圖</button><canvas id="floorMap" width="600" height="390" aria-label="點選平面圖自動走到該處"></canvas></div>
+ <div id="routes"><select id="rooms" aria-label="選擇步行目的地"></select><button id="toRoom" data-icon="nav">帶我去</button></div>
+</div><div id="viewport"><img id="hero" alt="室內漫遊 Blender 全室剖視"><div id="spots"></div></div>
+<div class="toolbar"><button data-icon="plus" title="放大" id="zin"></button><button data-icon="minus" title="縮小" id="zout"></button><button data-icon="label" title="空間標示" id="labels"></button><button data-icon="reset" title="重設視角" id="reset"></button></div>
+<div class="bottom"><div class="seg"><button class="on" id="cut" data-icon="cube">剖視</button><button id="tall" data-icon="wall">全高</button><button id="above" data-icon="plan">俯視</button></div><span class="hint" id="hint" data-icon="move">拖曳旋轉 · 滾輪縮放 · 右鍵平移</span></div></div>
+<div class="strip"><div><h2>室內導覽</h2><small>點選查看材質模擬圖</small><button id="walk" data-icon="focus" hidden>從大門進入</button></div><div id="renders" class="gallery"></div></div></section>
+<dialog id="album"><div><span><b id="galleryTitle"></b><span id="counter"></span></span><button class="round" id="close" data-icon="x" title="關閉"></button></div><img id="full"><div><button id="prev" class="round" data-icon="back" title="上一張"></button><p id="caption"></p><button id="next" class="round" data-icon="arrow" title="下一張"></button></div></dialog>
+<script src="viewer.js"></script></body></html>
